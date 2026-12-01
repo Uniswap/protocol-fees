@@ -572,6 +572,7 @@ With the system already deployed, Uniswap Governance can elect into the system b
 Audit reports available in [audit/](./audit/)
 
 - OpenZeppelin
+  - [Uniswap V4 Fee Controller v2 Audit](./audit/openzeppelin-8.pdf) (November 2026): `V4FeePolicy` and the V4 protocol fee rulesets in `src/feeAdapters/rulesets/`
 - Spearbit
 
 ## Future Development
