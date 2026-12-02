@@ -36,7 +36,7 @@
         }
       ],
       "hooks": {
-        "labs": []
+        "optedIn": []
       }
     },
     "V4StablePairHookRuleset": {
@@ -63,7 +63,7 @@
       "stablePairFee": 300,
       "currencyIds": [],
       "hooks": {
-        "labs": []
+        "optedIn": []
       }
     },
     "V4StablePairHookRuleset": {
@@ -90,7 +90,7 @@
       "stablePairFee": 300,
       "currencyIds": [],
       "hooks": {
-        "labs": []
+        "optedIn": []
       }
     },
     "V4StablePairHookRuleset": {
@@ -117,7 +117,7 @@
       "stablePairFee": 300,
       "currencyIds": [],
       "hooks": {
-        "labs": []
+        "optedIn": []
       }
     },
     "V4StablePairHookRuleset": {
@@ -166,7 +166,7 @@
       "stablePairFee": 300,
       "currencyIds": [],
       "hooks": {
-        "labs": []
+        "optedIn": []
       }
     },
     "V4StablePairHookRuleset": {

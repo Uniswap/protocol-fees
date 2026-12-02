@@ -29,7 +29,7 @@ Each chain's policy uses four rulesets:
 [`params/v4-fee-policy.json`](./params/v4-fee-policy.json) holds each chain's fee levels, currency IDs and the hooks assigned to each ruleset, in named groups. The header of [`params/PolicyParams.sol`](./params/PolicyParams.sol) defines the file's layout and what each group holds. The prerequisite script and the preflight read the file through `loadPolicyParams`, which refuses a missing or misplaced key and a fee that does not fit in `uint24`.
 
 - The fee levels stay at the levels set by the existing policy: `volatilePairFee` 1000 and `stablePairFee` 300, except on Base, which keeps 300 and 100.
-- Aggregator hooks that opted into a fee through `protocolFeeFlags()` but are not Uniswap Labs hooks keep their fee: they are in the `thirdParty` group. These include Pons on Robinhood Chain and other teams' hooks such as Aerodrome, WOOFi and Flash V2.
+- Aggregator hooks that opted into a fee through `protocolFeeFlags()` keep their fee, whoever built them: they are in the `optedIn` group. These include other teams' hooks such as Pons on Robinhood Chain.
 - Some hooks are not assigned any ruleset but are listed in `excludedAggregatorHooks` for documentation purposes:
   - versions Uniswap Labs no longer routes to: those with `protocolFeeMultiplier` 10, and those with no `protocolFeeMultiplier` getter;
   - other hooks with no `protocolFeeMultiplier` getter, for which the aggregator ruleset would revert and so break any `batchTriggerFeeUpdate` that includes their pools;
@@ -57,10 +57,9 @@ Every other pool's fee is unchanged:
 
 | Pools with unchanged fees                                                               | Fee (pips per direction) |
 | --------------------------------------------------------------------------------------- | ------------------------ |
-| Aggregator pools with Uniswap Labs-deployed hooks whose pair class is the same as in v1 | 40, 12 or 4              |
+| Aggregator pools whose pair class is the same as in v1                                  | 40, 12 or 4              |
 | Hookless pools                                                                          | The hookless curve's fee |
 | Pools with hooks the policy does not assign, including the `LitePSMAggregator` hooks    | 0                        |
-| Pools with third-party aggregator hooks                                                 | 40, 12 or 4              |
 | Pools with hooks whose `protocolFeeFlags()` is not 2048                                 | 0                        |
 | Pools with hooks in the v1 native-math family                                           | The hookless curve's fee |
 

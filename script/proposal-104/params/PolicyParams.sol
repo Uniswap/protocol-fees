@@ -17,7 +17,7 @@ import {IV4AggregatorHookRuleset} from "../../../src/interfaces/IV4AggregatorHoo
 //         "volatilePairFee": 1000,
 //         "stablePairFee": 300,
 //         "currencyIds": [{"currency": "0x…", "id": "USD", "symbol": "USDC"}],
-//         "hooks": {"labs": [{"hook": "0x…"}], "thirdParty": []}
+//         "hooks": {"optedIn": [{"hook": "0x…"}]}
 //       },
 //       "V4StablePairHookRuleset": {"hooks": {"labs": []}},
 //       "V4VolatilePairHookRuleset": {"hooks": {"labs": []}},
@@ -29,9 +29,8 @@ import {IV4AggregatorHookRuleset} from "../../../src/interfaces/IV4AggregatorHoo
 // Each ruleset's `hooks` lists the hooks that will be assigned to it, grouped by category for
 // documentation purposes.
 //
-// - `V4AggregatorHookRuleset.labs`: Uniswap Labs hooks whose `protocolFeeFlags()` returns 2048.
-// - `V4AggregatorHookRuleset.thirdParty`: other hooks whose `protocolFeeFlags()` returns 2048,
-//   including other teams' aggregator hooks, that keep the fee they opted into.
+// - `V4AggregatorHookRuleset.optedIn`: hooks whose `protocolFeeFlags()` returns 2048 and that keep
+//   the fee they opted into, whoever built them. An entry's `name` marks other teams' hooks.
 // - `V4StablePairHookRuleset.labs` and `V4VolatilePairHookRuleset.labs`: the StablePairHook and
 //   VolatilePairHook proxies that Uniswap Labs built.
 // - `V4StaticCurveRuleset.v1NativeMathFamily`: the hooks that the v1 policy currently assigns to

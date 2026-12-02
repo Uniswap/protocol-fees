@@ -496,7 +496,7 @@
         }
       ],
       "hooks": {
-        "labs": [
+        "optedIn": [
           {
             "hook": "0x0207bcb5fc4b740167c578e59bde59801e78e888",
             "protocolFeeMultiplier": "25",
@@ -2727,22 +2727,145 @@
             "hook": "0xf35641afdc711bb7fcc656d9b0c30873a7c46888",
             "protocolFeeMultiplier": "25",
             "name": "FluidDexLiteAggregator"
-          }
-        ],
-        "thirdParty": [
+          },
+          {
+            "hook": "0x5e7580d0d85deaa36b69de578c8defbc1a2d2888",
+            "protocolFeeMultiplier": "25",
+            "name": "GoliathAggregator"
+          },
+          {
+            "hook": "0xf493894d81be8cbe7473432916bbaa4018d42888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveCryptoNGAggregator"
+          },
+          {
+            "hook": "0x91321136569c10cbfc56a4a06ea12044c0302888",
+            "protocolFeeMultiplier": "25",
+            "name": "EkuboV3Aggregator"
+          },
+          {
+            "hook": "0x47fb61cdf0e7dcf6e0c2a521b5a1cb9ef6402888",
+            "protocolFeeMultiplier": "25",
+            "name": "TitanPropAMMAggregator"
+          },
+          {
+            "hook": "0x7124e8f6ecef7debe375cc5c1d7d22a09da72888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xb355ba32fc7e2cc51fd4be47dfd1c34846682888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x9e1aeed31832656c379b0029bfbf41f1e4be2888",
+            "protocolFeeMultiplier": "25",
+            "name": "TitanPropAMMAggregator"
+          },
+          {
+            "hook": "0x1a0156236e898a1efa7625c72b0f1e2d150b2888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveStableNGMonadAggregator"
+          },
+          {
+            "hook": "0x7492a459bbefc5f65be3510d55ac7d3701602888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveCryptoNGAggregator"
+          },
+          {
+            "hook": "0xa024619b5406573481cb983878d2484576cc2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xeda2d34cdbbdb170ed5d3c2d3f03e2cd959f2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x4655c6df5ecfdbdff5903dd2e392b5e2a0622888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x66cf5b14e909ff14ebe0ad93e60becaab5be2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x98b31797411517927a20cb970f3ee7aad7f32888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveStableNGMonadAggregator"
+          },
+          {
+            "hook": "0x2d504da9e4155c265ab70979e00beb093c4e2888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveStableNGMonadAggregator"
+          },
+          {
+            "hook": "0x651e29606fa573c44858f7a9dd1227de90ac2888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveLegacyAggregator"
+          },
+          {
+            "hook": "0x9b53dea9de702ea6acbc7713ffc5529ac1302888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xda78a3b345683992e7746817d5c91d1807d32888",
+            "protocolFeeMultiplier": "25",
+            "name": "FluidDexT1FeeAggregator"
+          },
+          {
+            "hook": "0x22ee226a43503c4f347783842f86270f8f8f2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0xe0b98696454411dae5851c30a48e5b1e3ae12888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveStableNGMonadAggregator"
+          },
+          {
+            "hook": "0x3cc423ae856be8eaef9472508d7b9ff00ab02888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x51fede01bad173412d2faa5c3dd585bbb7b62888",
+            "protocolFeeMultiplier": "25",
+            "name": "CurveStableNGMonadAggregator"
+          },
+          {
+            "hook": "0x65fd079b5dd31b72f93f7846fb5e2a0f21972888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xa7ace21fcb131f50e5046c348bcdbf431cf12888",
+            "protocolFeeMultiplier": "25",
+            "name": "FluidDexT1FeeAggregator"
+          },
+          {
+            "hook": "0xa9f9fc29abddabab42e960a2c98aedb686e72888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0xe0aeca2ab61edaa915ce42f9aac16a1eb9302888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xe1721d15395c373213a98851eeb8bedf0a952888",
+            "protocolFeeMultiplier": "25",
+            "name": "FluidDexT1NativeAggregator"
+          },
           {
             "hook": "0x60ba0b87055ad06d5430bca353140c85c586e888",
-            "name": "PonypadHook",
+            "name": "PonypadHook (third party)",
             "protocolFeeMultiplier": "25"
           },
           {
             "hook": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
-            "name": "FewV2ShellHook",
+            "name": "FewV2ShellHook (third party)",
             "protocolFeeMultiplier": "25"
           },
           {
             "hook": "0xbebc5239e446bc78b46654ad943b0fc19a31e088",
-            "name": "FewV2ShellHook",
+            "name": "FewV2ShellHook (third party)",
             "protocolFeeMultiplier": "25"
           }
         ]
@@ -4968,8 +5091,39 @@
         }
       ],
       "hooks": {
-        "labs": [],
-        "thirdParty": [
+        "optedIn": [
+          {
+            "hook": "0x772d41ff3325b5457be90cd79f0dd5c56be12888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xbf95f98a4b1fdffa1f745fb1601da33c0cae2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraFeeAggregator"
+          },
+          {
+            "hook": "0x08f1f30bc37ce96ef8370d0cc7f550e3cafc2888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0x3336b2bfc1fc2edd5d0c34abeaafab379c742888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0x447dbfe074de6853c850761117d16a6502552888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x55c876e311cdb008fa5de5b3d3e38584fa8c2888",
+            "protocolFeeMultiplier": "25",
+            "name": "DodoV2Aggregator"
+          },
+          {
+            "hook": "0x8b4a18d2da4bff77de8e49ca1543ddfba01a2888",
+            "protocolFeeMultiplier": "25"
+          },
           {
             "hook": "0xc4f2be5a31697dcbc7c7faa0d6bdfaf2b57d2888",
             "protocolFeeMultiplier": "25"
@@ -5276,7 +5430,7 @@
         }
       ],
       "hooks": {
-        "labs": [
+        "optedIn": [
           {
             "hook": "0x9388fccc70a90e268dbe8a4fbc5e7024ebf86888",
             "protocolFeeMultiplier": "25"
@@ -5296,9 +5450,135 @@
           {
             "hook": "0xa1dfe862f1111f5e9d466fd4d7297d7d4fa76888",
             "protocolFeeMultiplier": "25"
-          }
-        ],
-        "thirdParty": [
+          },
+          {
+            "hook": "0xa2f810c4ca8adadae2d383ddcb6c95a8d1fa2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraIntegralAggregator"
+          },
+          {
+            "hook": "0x672fb1c038f2061efe8354db873addc87d122888",
+            "protocolFeeMultiplier": "25",
+            "name": "PropAMMAggregator"
+          },
+          {
+            "hook": "0x0f4eea3d7083ea9c1338b7916a3754fb1f782888",
+            "protocolFeeMultiplier": "25",
+            "name": "SolidlyV3Aggregator"
+          },
+          {
+            "hook": "0xda12f29649d9678ad074bef1a3f171fe890b2888",
+            "protocolFeeMultiplier": "25",
+            "name": "ElfomoFiAggregator"
+          },
+          {
+            "hook": "0xeb9b1163b1eb51b00f53a6b2133430bd42832888",
+            "protocolFeeMultiplier": "25",
+            "name": "AerodromeClassicAggregator"
+          },
+          {
+            "hook": "0x8988e4e30ce25d1fa459399972e13828c5842888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xa83a79b6f22868f440d33a011c21bd5e0c2f2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x146745d9bb065a93a5428def98da247e942d2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x75340154bf95f1c9f7c57cf71aad9e8d42002888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x8c3c4ba60a8608e8786a09b2f1df4715bd0a2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0xc322703f9b3a6f6ef75c5ca40288bbde5c272888",
+            "protocolFeeMultiplier": "25",
+            "name": "LunarbaseAggregator"
+          },
+          {
+            "hook": "0xdb99568cf93f6114f1eb4888ff6e0239b05b2888",
+            "protocolFeeMultiplier": "25",
+            "name": "LiquidFiBaseAggregator"
+          },
+          {
+            "hook": "0xc7a9205a50c170034b4d9ef0c64ce73f2a802888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0xcfd0f7c0c53d3f6e25cdb9e33c84bd40dd6b2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraFeeAggregator"
+          },
+          {
+            "hook": "0x2e6042954ce40591be1d4e498b11c14e77ba2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x65db2133f66fa8a30371a8afda1ffed175122888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x3d6389e9f02afe379763b83ab619585c83582888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x765cf0d0b8f523dbbab8b00a4d66e45fca842888",
+            "protocolFeeMultiplier": "25",
+            "name": "FluidDexT1Aggregator"
+          },
+          {
+            "hook": "0xf2d8902a0c2735adb7437925f06fbf4e21152888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xfe0fa22ee5d0b60acda3d226bd1adb7312c62888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x81faf86e7d9d6597dfdf1601a754083456922888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraFeeAggregator"
+          },
+          {
+            "hook": "0xe593b1c1ae975d564f79cb0250738c4b80a92888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x30f2139ef23b8dc213bd5998d3687c2d509d2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x33c6c694ea499c4fa63e04ea6d2110343c9f2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x3511496e7e9d900ecd71ca77f1f36133a5192888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0xa17c50d33514a6864ac3c3bfa7994976b0d92888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0xca6053b5f20740e505f31e50039cf8ef6fb72888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
           {
             "hook": "0x081f55861b08eda8a3e13a89e026d9127f842888",
             "protocolFeeMultiplier": "25"
@@ -5606,8 +5886,36 @@
         }
       ],
       "hooks": {
-        "labs": [],
-        "thirdParty": [
+        "optedIn": [
+          {
+            "hook": "0x77181d2d7b3b116bb4bdf8c897416a28b9412888",
+            "protocolFeeMultiplier": "25",
+            "name": "WOOFiAggregator"
+          },
+          {
+            "hook": "0x0cb1c425aba82507adb89c067e7646c52fa02888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0x41ef917128875f75da696a31654440d05d322888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0x05890f258ead5ed8de9f9d5c6cdd2e9dddaf2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x75a27d161b7c66695619a93cdd05ed7ad1dc2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0xb293c0fdc22051486fa19578d313f380b2eb2888",
+            "protocolFeeMultiplier": "25"
+          },
           {
             "hook": "0xdcb0c5ed62e12e5a39acbf710fdf6dcd75ec2888",
             "name": "Aero Slipstream",
@@ -5746,7 +6054,206 @@
         }
       ],
       "hooks": {
-        "labs": []
+        "optedIn": [
+          {
+            "hook": "0x777fc99b67eecbab36f98aaef5a2052dafdc2888",
+            "protocolFeeMultiplier": "25",
+            "name": "SquadSwapBinAggregator"
+          },
+          {
+            "hook": "0xb807c6b295a8d548f49419a75292218f4e8a2888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0x497cabf1fb044baa0e4fa9ac9faaa60db4982888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x62f2e1067207b5e3c90368b1eaf4b3280bfe2888",
+            "protocolFeeMultiplier": "25",
+            "name": "SquadSwapBinAggregator"
+          },
+          {
+            "hook": "0x774791c6557d3ce1fcddc8f29d8a8f5f945c2888",
+            "protocolFeeMultiplier": "25",
+            "name": "WOOFiAggregator"
+          },
+          {
+            "hook": "0xa2f810c4ca8adadae2d383ddcb6c95a8d1fa2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraIntegralAggregator"
+          },
+          {
+            "hook": "0xda546ccfe17c5f825e26b9797b4a02177d6d2888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0x017dce7a574cf8868f145b800507d8a824832888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0x9778000c0f727153705bb86a266319eefea72888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xf21e605bd3fee79540fce66d5ddef80297ae2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xeb3363299643ae0306a7f0bd9f8539af899b2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniswapV2FeeAggregator"
+          },
+          {
+            "hook": "0xc01a31b2daae872df9049eb188aa3db887732888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0x48f310cee1ec5f162ec78c8c3441f44ec0fd2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraFeeAggregator"
+          },
+          {
+            "hook": "0x6e08fd64461eafe370fbf806d3336b45a1c22888",
+            "protocolFeeMultiplier": "25",
+            "name": "SquadSwapBinAggregator"
+          },
+          {
+            "hook": "0x4a64b02981c8752b22c67a507c17bbe463022888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x840ec328202bd4cc7787dcaccb4ee51e4f022888",
+            "protocolFeeMultiplier": "25",
+            "name": "ElfomoFiAggregator"
+          },
+          {
+            "hook": "0x1c7f95144584e8b75e2fa45a6aff861f30862888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0x805d44918036342da226f8796406fb32ff8d2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x37cd72fabf04d02879392b1293da26ab548d2888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0x8e3f17d202d710238a05f1c149ea7b379d572888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x41691981ca3a53ee3e714f2a316cdab831c12888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0x3282e47eeb9424658ab9942714ca25a5ad532888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniswapV2FeeAggregator"
+          },
+          {
+            "hook": "0x721c08af7dc06983f4a2440c873977a178fc2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0xebafa9a3f98d354ebaf613f86d0ac8a8f1f62888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0xb118568973c34f57a769c187c0c265f553b82888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0xc7dc3d98902844e7342245f7597d0770e6fc2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0x0845bec3885bab13f1713e2774f33495c0832888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x9c573fc0d01f529102c6674a5b9418e29ed92888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xe54c01294190b828f9db55d09c03e8da04792888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3Aggregator"
+          },
+          {
+            "hook": "0x1dbcc83c4b673757ab3289f52b4a2f27e3e82888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
+          {
+            "hook": "0xcdbed707ad4008acafef357310585b02b9042888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniswapV2FeeAggregator"
+          },
+          {
+            "hook": "0x0abbd851f263afdbcb6e40034f1ca76008272888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xa406cde478471a6620355070763932a6f3822888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0xa8c790e5ee172a16d33b29485eab275ea4e62888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeInfinityCLAggregator"
+          },
+          {
+            "hook": "0xbeee6f21e86615b5f807dbaa03e6c6b47eba2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0xc51a7571f0f2f4fcc9df3b1fcbf8472251832888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0xd0c114bdc61ff24caf83b16ea170a6d271102888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniswapV2FeeAggregator"
+          },
+          {
+            "hook": "0x355201e25e29a47812f745399c5fb64585772888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x57c70df2c70dc61e6595b965a10c731fa2c32888",
+            "protocolFeeMultiplier": "25",
+            "name": "PancakeV3FeeAggregator"
+          },
+          {
+            "hook": "0x85a1decf96096c8d1d74238ed95c060de90c2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x8fbdcbb63f1dbb846297888cdef6a834329e2888",
+            "protocolFeeMultiplier": "25",
+            "name": "ERC4626V2Aggregator"
+          },
+          {
+            "hook": "0xe4120ef878bb5d271a0aadb78717430ad9a82888",
+            "protocolFeeMultiplier": "25"
+          }
+        ]
       }
     },
     "V4StablePairHookRuleset": {
@@ -5880,7 +6387,56 @@
         }
       ],
       "hooks": {
-        "labs": []
+        "optedIn": [
+          {
+            "hook": "0x77d1bdaaa32572d5ea301dabe6aee8c03e162888",
+            "protocolFeeMultiplier": "25",
+            "name": "WOOFiAggregator"
+          },
+          {
+            "hook": "0xa2f810c4ca8adadae2d383ddcb6c95a8d1fa2888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraIntegralAggregator"
+          },
+          {
+            "hook": "0x007dfd3aa3c72ea427dfe6c655f247a9f9e72888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0xf6e170d6ea82c005e90c101e65a57784be072888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0xbab3ae70f7de795d3f658bd5cc226bab3b5f2888",
+            "protocolFeeMultiplier": "25",
+            "name": "DodoV2Aggregator"
+          },
+          {
+            "hook": "0x059a8a6781a59a3a5460ab52282cb1221e952888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x2fd2d6c11c678b64b3fd3a6acb49818b24452888",
+            "protocolFeeMultiplier": "25",
+            "name": "DodoV2Aggregator"
+          },
+          {
+            "hook": "0x8ad0bdcfb87e9aff669bf6c35fc71a9383222888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x2fd553a4a79c9edf8bf54d4b15796ad630e72888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0x5a27034f02edfc9d8e8b675d97bd94417ae82888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraFeeAggregator"
+          }
+        ]
       }
     },
     "V4StablePairHookRuleset": {
@@ -5938,7 +6494,7 @@
         }
       ],
       "hooks": {
-        "labs": [
+        "optedIn": [
           {
             "hook": "0x42a3ddb687c33b3d469f58dd5cfc7cd8479c2888",
             "protocolFeeMultiplier": "25"
@@ -5954,12 +6510,51 @@
           {
             "hook": "0xa1ad09c98710d2c709e3bea03708823255312888",
             "protocolFeeMultiplier": "25"
-          }
-        ],
-        "thirdParty": [
+          },
+          {
+            "hook": "0x4961c71f743bcce24f8bc63dd7add90520082888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x1cb03602321f725ed7c4f095f4c529dec9b62888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xc4b26bc00a390dfef6ee8ac6142404c0e9b12888",
+            "protocolFeeMultiplier": "25",
+            "name": "AlgebraFeeAggregator"
+          },
+          {
+            "hook": "0xea9b8360c6fc5517f0c962559f93ece777ec2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x27e9de9429fb6ee41c61ee408a17a1f31cd52888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x24ec86f7dbd77b885f51266e063f9399f66c2888",
+            "protocolFeeMultiplier": "25",
+            "name": "WooPPV2Aggregator"
+          },
+          {
+            "hook": "0xd440631125b9430dcd55bc8a4eada6f1a4de2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0x6637a8282b49795647205a9da2a4d93657062888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0x694e2c1e9e4cb793710b56d8318eff3365952888",
+            "protocolFeeMultiplier": "25",
+            "name": "AeroSlipstreamAggregator"
+          },
           {
             "hook": "0xb091ec27074c7a0c1ba896c063cc677f89202888",
-            "name": "Pons aggregator hook",
+            "name": "Pons aggregator hook (third party)",
             "protocolFeeMultiplier": "25"
           },
           {
@@ -6176,7 +6771,7 @@
         }
       ],
       "hooks": {
-        "labs": []
+        "optedIn": []
       }
     },
     "V4StablePairHookRuleset": {
