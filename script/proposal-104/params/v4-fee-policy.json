@@ -6771,7 +6771,12 @@
         }
       ],
       "hooks": {
-        "optedIn": []
+        "optedIn": [
+          {
+            "hook": "0x0bf6bd200bb39df2d85578d1725e3f40d6682888",
+            "protocolFeeMultiplier": "25"
+          }
+        ]
       }
     },
     "V4StablePairHookRuleset": {

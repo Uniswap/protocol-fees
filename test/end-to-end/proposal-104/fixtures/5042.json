@@ -1,5 +1,5 @@
 {
- "block": 32091736,
+ "block": 34168722,
  "pools": [
   {
    "currency0": "0x8093c294fa1e683c61e3f98ff5a20cf6d1aa7934",
@@ -810,6 +810,33 @@
    "hooks": "0x0000000000000000000000000000000000000000",
    "before": 4097000,
    "expected": "4097000"
+  },
+  {
+   "currency0": "0x128cc466b61f542da60c70e3aa11c10e19b84edb",
+   "currency1": "0x3600000000000000000000000000000000000000",
+   "fee": 8388608,
+   "tickSpacing": 50,
+   "hooks": "0x0bf6bd200bb39df2d85578d1725e3f40d6682888",
+   "before": 163880,
+   "expected": "163880"
+  },
+  {
+   "currency0": "0x3600000000000000000000000000000000000000",
+   "currency1": "0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1",
+   "fee": 8388608,
+   "tickSpacing": 1,
+   "hooks": "0x0bf6bd200bb39df2d85578d1725e3f40d6682888",
+   "before": 163880,
+   "expected": "163880"
+  },
+  {
+   "currency0": "0x128cc466b61f542da60c70e3aa11c10e19b84edb",
+   "currency1": "0x171a4217b86a807a64eb94757db6849fb4bdbaa0",
+   "fee": 8388608,
+   "tickSpacing": 10,
+   "hooks": "0x0bf6bd200bb39df2d85578d1725e3f40d6682888",
+   "before": 163880,
+   "expected": "163880"
   }
  ]
 }
