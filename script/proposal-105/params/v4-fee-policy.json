@@ -36,7 +36,22 @@
         }
       ],
       "hooks": {
-        "optedIn": []
+        "optedIn": [
+          {
+            "hook": "0xd19bee78f906b4eb56504cf70d95b0b7b1cf2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0x12884e158f4e3a2c539b1d845126d72faf7b2888",
+            "protocolFeeMultiplier": "25",
+            "name": "UniV3FeeAggregator"
+          },
+          {
+            "hook": "0x9e9b8d50a7b39b94f6a1f5729509638589122888",
+            "protocolFeeMultiplier": "25"
+          }
+        ]
       }
     },
     "V4StablePairHookRuleset": {
@@ -117,7 +132,24 @@
       "stablePairFee": 300,
       "currencyIds": [],
       "hooks": {
-        "optedIn": []
+        "optedIn": [
+          {
+            "hook": "0xafd4bdbd109918ace3bff2ef36dced519e742888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x879291c8fc2c8ec6852e0c6f8da887a18e932888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0x2b6c895d326b0e1b48c09cc3a32a91b976dc2888",
+            "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xa5d013c9412654f0926845dbce22d85ca25e2888",
+            "protocolFeeMultiplier": "25"
+          }
+        ]
       }
     },
     "V4StablePairHookRuleset": {

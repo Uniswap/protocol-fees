@@ -13,7 +13,7 @@ The policy, its rulesets and the parameter format are proposal 104's. [Proposal 
 [`params/v4-fee-policy.json`](./params/v4-fee-policy.json) holds each chain's parameters, in the format the header of [proposal 104's `PolicyParams.sol`](../proposal-104/params/PolicyParams.sol) defines.
 
 - Every chain uses the fee levels set by proposal 104's existing policy: `volatilePairFee` 1000 and `stablePairFee` 300.
-- None of the five chains has an aggregator hook, so no hook is assigned the aggregator ruleset.
+- Celo's and X Layer's aggregator hooks are assigned the aggregator ruleset, in the `optedIn` group, whether or not they have been used for swaps yet. They come from the accounts that deploy the Uniswap Labs aggregator hook codebase. The other three chains have no aggregator hook.
 - Celo's currency IDs are from the existing `V4FeePolicy`, which proposal 6 deployed but never connected to the PoolManager. The other four chains don't have any.
 - X Layer's StablePairHook proxy is assigned the stable pair ruleset, and its liquidity-launcher hooks are assigned the static curve ruleset.
 
@@ -25,7 +25,7 @@ The StablePairHook proxy on Arbitrum, `StableHook.PROXY` in [`params/StableHook.
 
 ## What changes for existing pools
 
-Each fixture in [`test/end-to-end/proposal-105/fixtures/`](../../test/end-to-end/proposal-105/fixtures/) gives every listed pool's `before` fee, the fee the PoolManager stores, and its `expected` fee after the new adapter is set by the proposal. None of the pools on these chains currently has a v4 protocol fee. After the proposal, hookless pools and pools with X Layer's liquidity-launcher hooks pay the hookless curve's fee, pools with X Layer's StablePairHook pay the stable pair ruleset's fee, and pools with any other hook stay at 0.
+Each fixture in [`test/end-to-end/proposal-105/fixtures/`](../../test/end-to-end/proposal-105/fixtures/) gives every listed pool's `before` fee, the fee the PoolManager stores, and its `expected` fee after the new adapter is set by the proposal. None of the pools on these chains currently has a v4 protocol fee. After the proposal, hookless pools and pools with X Layer's liquidity-launcher hooks pay the hookless curve's fee, pools with X Layer's StablePairHook pay the stable pair ruleset's fee, pools with Celo's and X Layer's aggregator hooks pay the aggregator ruleset's fee, and pools with any other hook stay at 0.
 
 ## Prerequisite: deploy the adapters and policies
 
