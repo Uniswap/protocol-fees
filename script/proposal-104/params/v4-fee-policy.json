@@ -2867,6 +2867,170 @@
             "hook": "0xbebc5239e446bc78b46654ad943b0fc19a31e088",
             "name": "FewV2ShellHook (third party)",
             "protocolFeeMultiplier": "25"
+          },
+          {
+            "hook": "0xc1a89324192fc6c6f709305cafafa4f5fddd6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xc1f87e0e0a568b1bb44260aa9f010fc74efce888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xc2a9bf5b9d4296dd75d1586005e773d40537a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xc2d9df7afb4497fcfed210fc4c973bb108346888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xc2efbf9dcf981db1ac36635b77e44c479bbda888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf101b8a77e5a4eb264f641584ef6c4a939072888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1102b3d2b85184e385d219f485c9627dd49a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf112448eca215a2f5c5c4e4edb69ed9c4214e888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf11f756e6164c226041644a2a8429a6564b92888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf12d064047ac1d441cbb281dc89fd0987927e888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1301384628f46771888e4e2f1627625d4f62888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf138dd463cd5c798e2aee0bc4966c3ddc97fa888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1408fc59375a6ad202d11e0a92048806b742888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf144791f21c1b09615c792cab4c6be92942b2888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1482d53deab891b5e2d1cc06b4a2e1962d76888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf14b75e8001c432db9af696b95c713c93c8f6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1511587069239b2ca0412191c6472c409c06888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf15aa41db7a0f33dd94b57df9943584f8e0ea888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf15b3ec69c69c3eb36700e63561614cf96026888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf15d2223c9acd341011b3c2ce4d3286189b3a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf15e07729d416ca1bd9aa7250a932f6adf896888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf16c1b1df59141ffe8b11b37e3249a4adefa6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf170ca0da6008c713e4daf947d8974fdad5ca888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf171d3c07b441ed45df1c86e62a4567984bda888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf17fbca9b721424504dd0dd2168d9a0f6d8d6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1833442f40bbaddc65f25e1a6051c999b6e6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf18c107005bb78c63249d15963fa40fa3a78a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf190fdea69acf941eb99b3bd146da3c59966a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf19f72a96b35672db566f980da06e3a986b56888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1acd6731519b21129286b13b41e6f1b55e2a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1bdf3c498f7505a65a5c31a18545ae14479e888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1c49a03e2e04e4f42fe2d3f9c3e7581a0c0a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1d21103a6c094261f5b63291889ac15cdb1a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1da81c439a82dca848a4ee01b1255475bad6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1e6dff2c60a329bc6bd7f017a1226a7396d6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1f6d937ba262e785d36b681e468fce18a5b6888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1f8e4d686fad4d3fbfc4b77e28d0d965f20a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf1fe7e83d3494bfc79e5007dc46a23f24a716888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf377c68fc8fe9dcd2f353bbef764c5f9e322a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf380e94e6dc9aa61e7a5b315be9d34a97549a888",
+            "protocolFeeMultiplier": "10"
+          },
+          {
+            "hook": "0xf3ba3b64fcbe4267ebca679edfa0e20326a5a888",
+            "protocolFeeMultiplier": "10"
           }
         ]
       }
@@ -2937,36 +3101,6 @@
     },
     "excludedAggregatorHooks": [
       {
-        "hook": "0xc1a89324192fc6c6f709305cafafa4f5fddd6888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xc1f87e0e0a568b1bb44260aa9f010fc74efce888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xc2a9bf5b9d4296dd75d1586005e773d40537a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xc2d9df7afb4497fcfed210fc4c973bb108346888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xc2efbf9dcf981db1ac36635b77e44c479bbda888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf101b8a77e5a4eb264f641584ef6c4a939072888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1033ae8610a70f123086439c0e83dfcb2a6e888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
@@ -2992,11 +3126,6 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1102b3d2b85184e385d219f485c9627dd49a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf11059151ec21996a12f14f68fa649525e22a888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
@@ -3007,22 +3136,12 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf112448eca215a2f5c5c4e4edb69ed9c4214e888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf11604c855463ae919470b8b05229898c7f1e888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
       {
         "hook": "0xf117a0447056852929ece0462acee117e17ea888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf11f756e6164c226041644a2a8429a6564b92888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3047,11 +3166,6 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf12d064047ac1d441cbb281dc89fd0987927e888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf12d0c68b5e6058f2b2d95306212ae3f361b2888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
@@ -3062,17 +3176,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1301384628f46771888e4e2f1627625d4f62888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf138a98adb2da48b4720e64915a2e4dcd227a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf138dd463cd5c798e2aee0bc4966c3ddc97fa888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3087,27 +3191,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1408fc59375a6ad202d11e0a92048806b742888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf141544270ed02c046f8a060d65b27595cf62888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf144791f21c1b09615c792cab4c6be92942b2888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf1482d53deab891b5e2d1cc06b4a2e1962d76888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf14b75e8001c432db9af696b95c713c93c8f6888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3122,32 +3206,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1511587069239b2ca0412191c6472c409c06888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf15aa41db7a0f33dd94b57df9943584f8e0ea888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf15b38106e7fb3a772fcb543add6f10b00026888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf15b3ec69c69c3eb36700e63561614cf96026888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf15d2223c9acd341011b3c2ce4d3286189b3a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf15e07729d416ca1bd9aa7250a932f6adf896888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3167,27 +3226,12 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf16c1b1df59141ffe8b11b37e3249a4adefa6888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf16f02ed988d8b17b2a07b22adf1b8c6d6036888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf170ca0da6008c713e4daf947d8974fdad5ca888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf170ecdfeca0661130b10a9903b3176acfaee888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf171d3c07b441ed45df1c86e62a4567984bda888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3202,22 +3246,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf17fbca9b721424504dd0dd2168d9a0f6d8d6888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf1833442f40bbaddc65f25e1a6051c999b6e6888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf18a27d635acbd02374f5a9fbe62b0577402e888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf18c107005bb78c63249d15963fa40fa3a78a888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3228,11 +3257,6 @@
       },
       {
         "hook": "0xf18e6b10143d677125cfb67de42edb7f2e89e888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf190fdea69acf941eb99b3bd146da3c59966a888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3248,11 +3272,6 @@
       },
       {
         "hook": "0xf19ebb689d09fcf276aa4e4588f280b4e767a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf19f72a96b35672db566f980da06e3a986b56888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3282,11 +3301,6 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1acd6731519b21129286b13b41e6f1b55e2a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1b8c15a754a330c9e58b2ca55b30b87de132888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
@@ -3302,17 +3316,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1bdf3c498f7505a65a5c31a18545ae14479e888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1bf20ee554bdd93bb48bf3574e793af23e86888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf1c49a03e2e04e4f42fe2d3f9c3e7581a0c0a888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3327,17 +3331,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1d21103a6c094261f5b63291889ac15cdb1a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1d385ac4d3a71567adee8d395fd526f06456888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf1da81c439a82dca848a4ee01b1255475bad6888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3357,11 +3351,6 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1e6dff2c60a329bc6bd7f017a1226a7396d6888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1ec9592c17fce9bdbf119a4b2dc74b8f80a2888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
@@ -3372,17 +3361,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1f6d937ba262e785d36b681e468fce18a5b6888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1f78b5b64a27b8641710d52d7819a81620c2888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf1f8e4d686fad4d3fbfc4b77e28d0d965f20a888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },
@@ -3392,27 +3371,7 @@
         "reason": "outdated version no longer routed to"
       },
       {
-        "hook": "0xf1fe7e83d3494bfc79e5007dc46a23f24a716888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
         "hook": "0xf1fe804ff1a59d59972afd9683acd9bbd312a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf377c68fc8fe9dcd2f353bbef764c5f9e322a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf380e94e6dc9aa61e7a5b315be9d34a97549a888",
-        "protocolFeeMultiplier": "10",
-        "reason": "outdated version no longer routed to"
-      },
-      {
-        "hook": "0xf3ba3b64fcbe4267ebca679edfa0e20326a5a888",
         "protocolFeeMultiplier": "10",
         "reason": "outdated version no longer routed to"
       },

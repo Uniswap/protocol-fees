@@ -30,8 +30,9 @@ Each chain's policy uses four rulesets:
 
 - The fee levels stay at the levels set by the existing policy: `volatilePairFee` 1000 and `stablePairFee` 300, except on Base, which keeps 300 and 100.
 - Aggregator hooks that opted into a fee through `protocolFeeFlags()` keep their fee, whoever built them: they are in the `optedIn` group. These include other teams' hooks such as Pons on Robinhood Chain.
+- Aggregator hooks with `protocolFeeMultiplier` 10 that have been used for swaps since 2026-07-01 are in the `optedIn` group too. The aggregator ruleset divides each fee level by the hook's own multiplier, and the hook charges its pool's fee times that multiplier, so these hooks charge 10 bp and 3 bp like the other aggregator hooks. Under the existing policy, which charges every aggregator pool the same fee, they charge 4 bp and 1.2 bp.
 - Some hooks are not assigned any ruleset but are listed in `excludedAggregatorHooks` for documentation purposes:
-  - versions Uniswap Labs no longer routes to: those with `protocolFeeMultiplier` 10, and those with no `protocolFeeMultiplier` getter;
+  - versions Uniswap Labs no longer routes to: those with `protocolFeeMultiplier` 10 that have not been used for swaps since 2026-07-01, and those with no `protocolFeeMultiplier` getter;
   - other hooks with no `protocolFeeMultiplier` getter, for which the aggregator ruleset would revert and so break any `batchTriggerFeeUpdate` that includes their pools;
   - hooks whose `protocolFeeFlags()` is not 2048.
 - The `LitePSMAggregator` hooks don't have a fee and are not listed in this file. Neither are the LBP and CCA hooks that Uniswap Labs marked for exclusion.
@@ -48,6 +49,7 @@ Each fixture in [`test/end-to-end/proposal-104/fixtures/`](../../test/end-to-end
 | Aggregator pools whose currencies now share a currency ID, such as two ETH tokens | 40, or 12 on Base | 12, or 4 on Base         |
 | Pools with StablePairHook and VolatilePairHook proxies                            | 0                 | The pair ruleset's fee   |
 | Pools with liquidity-launcher hooks the v1 policy did not assign                  | 0                 | The hookless curve's fee |
+| Aggregator pools with hooks whose `protocolFeeMultiplier` is 10                   | 40 or 12          | 100 or 30                |
 
 
 The table leaves out some pools  with aggregator hooks that are in the excluded group in the `v4-fee-policy.json`. Their nominal fee drops to 0, but, since they are old Uniswap Labs hooks that have either expired are no longer routed to, that means there is effectively no change.

@@ -16,7 +16,7 @@ string constant DESCRIPTION =
 "Specifically, this proposal:\n"
 "\n"
 "* Replaces the `V4FeePolicy` of the `V4FeeAdapter` on all eight chains where v4 protocol fees are live\n"
-"* Keeps fee levels unchanged. Most pools currently paying the v4 protocol fee will have their fees unchanged. Pools using outdated Uniswap Labs aggregator hooks will no longer pay fees, and aggregator pools for same-asset pairs will decrease to the stable pair fee.\n"
+"* Keeps fee levels unchanged. Most pools currently paying the v4 protocol fee will have their fees unchanged. Pools using outdated Uniswap Labs aggregator hooks will no longer pay fees, pools using an earlier version of the Uniswap Labs aggregator hooks will have their fees brought in line with other aggregator hooks (10bp for volatile pairs and 3bp for stable pairs, up from 4bp and 1.2bp for most of them), and aggregator pools for same-asset pairs will decrease to the stable pair fee.\n"
 "* Opts in pools using Uniswap Labs-owned hooks, and does not enable new fees on pools using third-party hooks\n"
 "\n"
 "Note there is a companion proposal to activate v4 protocol fees under this same framework on Celo, Soneium, X Layer, World Chain, and Zora.\n"
