@@ -122,8 +122,13 @@ string constant DESCRIPTION =
 "| V4_FEE_ADAPTER | Polygon | [0x59e84309Afa65F084F9c03668583d231afB12cc6](https://polygonscan.com/address/0x59e84309Afa65F084F9c03668583d231afB12cc6) | Existing Uniswap V4 Fee Adapter (protocol fee controller) |\n"
 "| V4_FEE_ADAPTER | Robinhood Chain | [0x6d0009504D129CF5002Dba61D9Ae8575AA79314c](https://robinhoodchain.blockscout.com/address/0x6d0009504D129CF5002Dba61D9Ae8575AA79314c) | Existing Uniswap V4 Fee Adapter (protocol fee controller) |\n"
 "| V4_FEE_ADAPTER | Arc | [0x2f2bd3F43880b9644211f16d861b0672aaB23782](https://explorer.arc.io/address/0x2f2bd3F43880b9644211f16d861b0672aaB23782) | Existing Uniswap V4 Fee Adapter (protocol fee controller) |\n"
-"| NEW_V4_FEE_POLICY | All eight chains | TBD | Upgraded Uniswap V4 Fee policy |\n"
-"| HOOKLESS_RULESET | All eight chains | TBD | Static fee curve ruleset |\n"
-"| AGGREGATOR_RULESET | All eight chains | TBD | Aggregator hook ruleset |\n"
-"| STABLE_PAIR_HOOK_RULESET | All eight chains | TBD | StablePair hook ruleset |\n"
-"| VOLATILE_PAIR_HOOK_RULESET | All eight chains | TBD | VolatilePair hook ruleset |";
+"| NEW_V4_FEE_POLICY | Ethereum | [0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB](https://etherscan.io/address/0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB) | Upgraded Uniswap V4 Fee policy |\n"
+"| NEW_V4_FEE_POLICY | Arbitrum, Base, OP Mainnet, BNB Chain, Polygon, Robinhood Chain, Arc | 0xEDC9e34066CbeA0CE9876f7E96E341aB6565Be91 | Upgraded Uniswap V4 Fee policy |\n"
+"| HOOKLESS_RULESET | Ethereum | [0x6d01c9682925CfffC483872F27135Bfcec839f68](https://etherscan.io/address/0x6d01c9682925CfffC483872F27135Bfcec839f68) | Static fee curve ruleset |\n"
+"| HOOKLESS_RULESET | Arbitrum, Base, OP Mainnet, BNB Chain, Polygon, Robinhood Chain, Arc | 0x69580532C07D3229881B9A5c61fceE9F961f03F2 | Static fee curve ruleset |\n"
+"| AGGREGATOR_RULESET | Ethereum | [0xeaa9e5a405F65C49A19bE5C2B02A3Eb2a0E63A13](https://etherscan.io/address/0xeaa9e5a405F65C49A19bE5C2B02A3Eb2a0E63A13) | Aggregator hook ruleset |\n"
+"| AGGREGATOR_RULESET | Arbitrum, Base, OP Mainnet, BNB Chain, Polygon, Robinhood Chain, Arc | 0xbcab543AECEF93f88171b9C8B36f8E963fb702a0 | Aggregator hook ruleset |\n"
+"| STABLE_PAIR_HOOK_RULESET | Ethereum | [0xa7dCAf684a8E283FADC00dF49edDa8ceaE4814d1](https://etherscan.io/address/0xa7dCAf684a8E283FADC00dF49edDa8ceaE4814d1) | StablePair hook ruleset |\n"
+"| STABLE_PAIR_HOOK_RULESET | Arbitrum, Base, OP Mainnet, BNB Chain, Polygon, Robinhood Chain, Arc | 0xc072f9960D846BF738784A7386FB32B7addAe009 | StablePair hook ruleset |\n"
+"| VOLATILE_PAIR_HOOK_RULESET | Ethereum | [0x301948233C327B910d73DFa2fEefeB5200ff4B9e](https://etherscan.io/address/0x301948233C327B910d73DFa2fEefeB5200ff4B9e) | VolatilePair hook ruleset |\n"
+"| VOLATILE_PAIR_HOOK_RULESET | Arbitrum, Base, OP Mainnet, BNB Chain, Polygon, Robinhood Chain, Arc | 0x4cc891ae83917C685d0A3FD5626446A7Ef8E8308 | VolatilePair hook ruleset |";
