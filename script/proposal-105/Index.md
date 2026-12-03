@@ -14,7 +14,7 @@ The policy, its rulesets and the parameter format are proposal 104's. [Proposal 
 
 - Every chain uses the fee levels set by proposal 104's existing policy: `volatilePairFee` 1000 and `stablePairFee` 300.
 - Celo's and X Layer's aggregator hooks are assigned the aggregator ruleset, in the `optedIn` group, whether or not they have been used for swaps yet. They come from the accounts that deploy the Uniswap Labs aggregator hook codebase. The other three chains have no aggregator hook.
-- Celo's currency IDs are from the existing `V4FeePolicy`, which proposal 6 deployed but never connected to the PoolManager. The other four chains don't have any.
+- Celo's currency IDs are from the existing `V4FeePolicy`, which proposal 6 deployed but never connected to the PoolManager. X Layer's and Soneium's are from the stable pairs that proposal 6 listed in [`StableStablePairs.sol`](../proposal-6/StableStablePairs.sol) but never deployed on those chains. X Layer's add Circle's native USDC, `0xb6ceceab302e2e4948951ee7843fc24e92933061`, which proposal 6 did not list; its list has the bridged USDC. Soneium's leave out SuperReturn's sSuperUSD, a staked token whose value is above one USD. World Chain and Zora have none.
 - X Layer's StablePairHook proxy is assigned the stable pair ruleset, and its liquidity-launcher hooks are assigned the static curve ruleset.
 
 Each new adapter sends fees to the chain's TokenJar. `tokenJar()` in [`params/Constants.sol`](./params/Constants.sol) returns the TokenJar only if the chain's `V3OpenFeeAdapter` sends its fees to the same one, so v3 and v4 fees on a chain reach the same TokenJar.

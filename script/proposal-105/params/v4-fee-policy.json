@@ -76,7 +76,33 @@
     "V4AggregatorHookRuleset": {
       "volatilePairFee": 1000,
       "stablePairFee": 300,
-      "currencyIds": [],
+      "currencyIds": [
+        {
+          "currency": "0x102d758f688a4c1c5a80b116bd945d4455460282",
+          "id": "USD",
+          "symbol": "USD\u20ae0"
+        },
+        {
+          "currency": "0x1217bfe6c773eec6cc4a38b5dc45b92292b6e189",
+          "id": "USD",
+          "symbol": "oUSDT"
+        },
+        {
+          "currency": "0x3a337a6ada9d885b6ad95ec48f9b75f197b5ae35",
+          "id": "USD",
+          "symbol": "USDT"
+        },
+        {
+          "currency": "0x3f99231dd03a9f0e7e3421c92b7b90fbe012985a",
+          "id": "USD",
+          "symbol": "USDSC"
+        },
+        {
+          "currency": "0xba9986d2381edf1da03b0b9c1f8b00dc4aacc369",
+          "id": "USD",
+          "symbol": "USDC.e"
+        }
+      ],
       "hooks": {
         "optedIn": []
       }
@@ -130,7 +156,33 @@
     "V4AggregatorHookRuleset": {
       "volatilePairFee": 1000,
       "stablePairFee": 300,
-      "currencyIds": [],
+      "currencyIds": [
+        {
+          "currency": "0x1e4a5963abfd975d8c9021ce480b42188849d41d",
+          "id": "USD",
+          "symbol": "USDT"
+        },
+        {
+          "currency": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
+          "id": "USD",
+          "symbol": "USDG"
+        },
+        {
+          "currency": "0x74b7f16337b8972027f6196a17a631ac6de26d22",
+          "id": "USD",
+          "symbol": "USDC"
+        },
+        {
+          "currency": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+          "id": "USD",
+          "symbol": "USD\u20ae0"
+        },
+        {
+          "currency": "0xb6ceceab302e2e4948951ee7843fc24e92933061",
+          "id": "USD",
+          "symbol": "USDC"
+        }
+      ],
       "hooks": {
         "optedIn": [
           {

@@ -890,7 +890,7 @@
    "tickSpacing": 1,
    "hooks": "0xafd4bdbd109918ace3bff2ef36dced519e742888",
    "before": 0,
-   "expected": "163880"
+   "expected": "49164"
   },
   {
    "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
@@ -935,7 +935,7 @@
    "tickSpacing": 1,
    "hooks": "0xafd4bdbd109918ace3bff2ef36dced519e742888",
    "before": 0,
-   "expected": "163880"
+   "expected": "49164"
   },
   {
    "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
@@ -989,7 +989,7 @@
    "tickSpacing": 1,
    "hooks": "0xafd4bdbd109918ace3bff2ef36dced519e742888",
    "before": 0,
-   "expected": "163880"
+   "expected": "49164"
   },
   {
    "currency0": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",

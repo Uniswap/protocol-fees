@@ -16,8 +16,7 @@ import {IV3OpenFeeAdapter} from "../../../src/interfaces/IV3OpenFeeAdapter.sol";
 string constant RECORD_NAME = "Proposal105";
 
 /// @dev Per-chain policy parameters, in the format `PolicyParams.sol` in proposal 104 describes.
-///      Celo's `currencyIds` are those of its v1 `V4FeePolicy`, which proposal 6 deployed but never
-///      connected to the PoolManager.
+///      `Index.md` in proposal 105 gives the source of each chain's `currencyIds`.
 string constant POLICY_PARAMS_JSON = "script/proposal-105/params/v4-fee-policy.json";
 
 /// @dev Record key of the `V4FeeAdapter`. The policy and rulesets use proposal 104's keys.
