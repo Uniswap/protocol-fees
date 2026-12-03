@@ -73,7 +73,15 @@ Every other pool's fee is unchanged:
 Run [`prereq/DeployV4FeePolicy.s.sol`](./prereq/DeployV4FeePolicy.s.sol) once on each of the eight chains. Anyone can run it, and the deployer holds no authority once it finishes.
 
 ```shell
-forge script script/proposal-104/prereq/DeployV4FeePolicy.s.sol --rpc-url <chain> --broadcast
+forge script script/proposal-104/prereq/DeployV4FeePolicy.s.sol --rpc-url <chain> --broadcast --verify
+```
+
+`--verify` verifies the deployed contracts on Etherscan, through its v2 API with `ETHERSCAN_API_KEY` from `.env`, on all eight chains.
+
+`--verify` fails for `V4AggregatorHookRuleset`. The build holds two 0.8.29 artifacts of it, so forge submits it under the artifact name `V4AggregatorHookRuleset.0.8.29`, which no contract in the source has. Verify it after the deployment with `forge verify-contract`, which also verifies any other contract again. Give it the compiler version and profile, because `foundry.toml` pins no compiler version and has a second profile, and give it the constructor arguments: the deployment transaction's input in `broadcast/DeployV4FeePolicy.s.sol/<chain ID>/run-latest.json` after the contract's creation code.
+
+```shell
+forge verify-contract <address> src/feeAdapters/rulesets/V4AggregatorHookRuleset.sol:V4AggregatorHookRuleset --chain <chain> --verifier etherscan --compiler-version 0.8.29+commit.ab55807c --compilation-profile default --constructor-args <arguments>
 ```
 
 On each chain the script:

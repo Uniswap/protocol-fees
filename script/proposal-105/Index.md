@@ -32,8 +32,20 @@ Each fixture in [`test/end-to-end/proposal-105/fixtures/`](../../test/end-to-end
 Run [`prereq/DeployV4FeeAdapter.s.sol`](./prereq/DeployV4FeeAdapter.s.sol) once on each of the five chains. Anyone can run it, and the deployer holds no authority once it finishes.
 
 ```shell
-forge script script/proposal-105/prereq/DeployV4FeeAdapter.s.sol --rpc-url <chain> --broadcast
+forge script script/proposal-105/prereq/DeployV4FeeAdapter.s.sol --rpc-url <chain> --broadcast <verification flags>
 ```
+
+Each chain verifies the deployed contracts on its own explorer:
+
+| Chain       | Explorer                                     | Verification flags                                                                  |
+| ----------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Celo        | Celoscan, through Etherscan's v2 API         | `--verify`                                                                          |
+| World Chain | Worldscan, through Etherscan's v2 API        | `--verify`                                                                          |
+| Soneium     | Blockscout                                   | `--verify --verifier blockscout --verifier-url https://soneium.blockscout.com/api/` |
+| Zora        | Conduit Explorer, through Conduit's Sourcify | `--verify --verifier sourcify --verifier-url https://contracts.conduit.xyz/`        |
+| X Layer     | Sourcify                                     | `--verify --verifier sourcify`                                                      |
+
+Etherscan's v2 API uses `ETHERSCAN_API_KEY` from `.env`. The other verifiers need no key. `--verify` fails for `V4AggregatorHookRuleset`; [proposal 104's index](../proposal-104/Index.md#prerequisite-deploy-the-policies) shows how to verify it, and any other contract, afterwards with the chain's verification flags. Its constructor arguments are in `broadcast/DeployV4FeeAdapter.s.sol/<chain ID>/run-latest.json`.
 
 The script extends proposal 104's prerequisite script. On each chain it:
 
