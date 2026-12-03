@@ -113,11 +113,14 @@ contract DeployV4FeePolicy is Script {
     // ---------------------------------------------------------------------------------------------
     // Transactions 00 to 03
     //
-    // Deploy the four rulesets. None has an owner, and the static curve and aggregator rulesets
-    // fix their parameters at deployment.
+    // Deploy the four rulesets. The static curve ruleset fixes its fee buckets at deployment, and
+    // the aggregator ruleset fixes its fees. Give the aggregator ruleset to the governance executor
+    // at deployment, so that governance can change its currency IDs. The constructor sets the
+    // initial IDs, so the deployer never needs to own it. The other three rulesets have no owner.
     //
     deployment.staticCurveRuleset = new V4StaticCurveRuleset(hooklessFeeBuckets());
     deployment.aggregatorHookRuleset = new V4AggregatorHookRuleset({
+      owner: governanceExecutor,
       volatilePairFee: params.volatilePairFeePips,
       stablePairFee: params.stablePairFeePips,
       ids: params.currencyIds

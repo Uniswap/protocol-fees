@@ -36,7 +36,7 @@ string constant DESCRIPTION =
 "\n"
 "**Hook opt-in.** Hooks do not register with the fee controller directly; instead, any hook can opt into the protocol fee by implementing `getProtocolFee(PoolKey)` and declaring support for the ruleset interface (ERC165). The simplest path for most hooks is to compute an effective LP fee and pass it to the hookless fee curve, which the hookless ruleset exposes for this purpose. Hooks that look up the hookless ruleset through the adapter automatically follow any future change governance makes to it.\n"
 "\n"
-"**Governance-published rulesets.** Governance can publish a shared fee ruleset for a type of hook. Any hook of that type can opt in by pointing to its reserved key, and when governance updates the ruleset, every hook using it updates automatically. Aggregator hooks will be the first to use this. StablePair and VolatilePair hooks have their own rulesets, which this proposal assigns to each hook directly.\n"
+"**Governance-published rulesets.** Governance can publish a shared fee ruleset for a type of hook. Any hook of that type can opt in by pointing to its reserved key, and when governance updates the ruleset, every hook using it updates automatically. Aggregator hooks will be the first to use this. Governance owns the aggregator ruleset and can add or remove currencies from its stable pairs; its fee levels are fixed at deployment. StablePair and VolatilePair hooks have their own rulesets, which this proposal assigns to each hook directly.\n"
 "\n"
 "**Batching.** Hook-to-ruleset assignments and fee pushes accept multiple hooks or pools in one call.\n"
 "\n"

@@ -51,9 +51,10 @@ function checkNewPolicy(
   _requireRuleset(policy, policy.NATIVE_MATH_POOL_SENTINEL(), address(0), "nativeMath");
   _checkFeeBuckets(deployment.staticCurveRuleset);
 
-  // Assert the aggregator hook ruleset's fees and currency IDs, and that the policy has it at the
-  // key that aggregator hooks forward to.
+  // Assert the aggregator hook ruleset's owner, fees and currency IDs, and that the policy has it
+  // at the key that aggregator hooks forward to.
   V4AggregatorHookRuleset aggregator = deployment.aggregatorHookRuleset;
+  require(aggregator.owner() == governanceExecutor, "aggregator.owner");
   require(aggregator.VOLATILE_PAIR_FEE() == params.volatilePairFeePips, "aggregator.volatileFee");
   require(aggregator.STABLE_PAIR_FEE() == params.stablePairFeePips, "aggregator.stableFee");
   for (uint256 i; i < params.currencyIds.length; i++) {

@@ -16,12 +16,12 @@ Each action is one `setPolicy` call on one chain's adapter, sent through that ch
 Each chain's policy uses four rulesets:
 
 
-| Ruleset                     | Charges                                                                                                                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `V4StaticCurveRuleset`      | The hookless fee curve that proposal 6 set: eight buckets on the pool's LP fee, from `hooklessFeeBuckets()` in [`params/Constants.sol`](./params/Constants.sol).                                  |
-| `V4AggregatorHookRuleset`   | `stablePairFee` when both currencies have the same currency ID, otherwise `volatilePairFee`, divided by the hook's `protocolFeeMultiplier`. It reverts when the multiplier is 0 or above the fee. |
-| `V4StablePairHookRuleset`   | A fee computed from the StablePairHook's `feeConfig` for the pool.                                                                                                                                |
-| `V4VolatilePairHookRuleset` | A fee computed from the VolatilePairHook's `feeConfig` for the pool.                                                                                                                              |
+| Ruleset                     | Charges                                                                                                                                                                                                                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `V4StaticCurveRuleset`      | The hookless fee curve that proposal 6 set: eight buckets on the pool's LP fee, from `hooklessFeeBuckets()` in [`params/Constants.sol`](./params/Constants.sol).                                                                                                                                             |
+| `V4AggregatorHookRuleset`   | `stablePairFee` when both currencies have the same currency ID, otherwise `volatilePairFee`, divided by the hook's `protocolFeeMultiplier`. It reverts when the multiplier is 0 or above the fee. Its owner, the chain's governance executor, can change the currency IDs; the fees are fixed at deployment. |
+| `V4StablePairHookRuleset`   | A fee computed from the StablePairHook's `feeConfig` for the pool.                                                                                                                                                                                                                                           |
+| `V4VolatilePairHookRuleset` | A fee computed from the VolatilePairHook's `feeConfig` for the pool.                                                                                                                                                                                                                                         |
 
 
 ## Parameters
@@ -76,7 +76,7 @@ forge script script/proposal-104/prereq/DeployV4FeePolicy.s.sol --rpc-url <chain
 
 On each chain the script:
 
-1. Deploys the four rulesets, then the policy, with the deployer as owner and fee setter.
+1. Deploys the four rulesets, with the chain's governance executor as the aggregator ruleset's owner, then the policy, with the deployer as owner and fee setter.
 2. Assigns the static curve ruleset to hookless pools and to the static curve hooks, the aggregator ruleset to the aggregator hooks and to `AGGREGATOR_HOOK_RULESET_KEY`, and each pair ruleset to its hooks. It sends the assignments in batches of 400, which keeps each transaction under Ethereum's per-transaction gas cap of 16,777,216 (EIP-7825) with forge's 30% gas buffer.
 3. Hands the policy to the chain's governance executor: `setFeeSetter`, then `transferOwnership`.
 4. Asserts the result with `checkNewPolicy`, then records the five addresses in `.records/Proposal104.json`.
