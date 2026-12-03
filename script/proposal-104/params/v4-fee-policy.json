@@ -6719,6 +6719,11 @@
       "stablePairFee": 300,
       "currencyIds": [
         {
+          "currency": "0x0000000000000000000000000000000000000000",
+          "id": "USD",
+          "symbol": "USDC (native)"
+        },
+        {
           "currency": "0x0dc6b79f3c3854e4d74514fd4d29be6c96beee39",
           "id": "USD",
           "symbol": "syrupUSDC"
