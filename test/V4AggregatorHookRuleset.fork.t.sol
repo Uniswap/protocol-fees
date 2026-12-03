@@ -40,7 +40,7 @@ contract V4AggregatorHookRulesetMainnetForkTest is Test {
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = new IV4AggregatorHookRuleset.CurrencyId[](2);
     ids[0] = IV4AggregatorHookRuleset.CurrencyId({currency: USDC, id: bytes32("USD")});
     ids[1] = IV4AggregatorHookRuleset.CurrencyId({currency: USDT, id: bytes32("USD")});
-    ruleset = new V4AggregatorHookRuleset(1000, 300, ids);
+    ruleset = new V4AggregatorHookRuleset(address(this), 1000, 300, ids);
   }
 
   function _key(address hook, Currency currency0, Currency currency1)
