@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
+import {Owned} from "solmate/src/auth/Owned.sol";
 import {PoolKey} from "v4-core/types/PoolKey.sol";
 import {Currency} from "v4-core/types/Currency.sol";
 import {ProtocolFeeLibrary} from "v4-core/libraries/ProtocolFeeLibrary.sol";
@@ -13,9 +14,9 @@ import {
 /// @title V4AggregatorHookRuleset
 /// @notice A protocol fee ruleset for aggregator hooks. A stable pair pays the stable pair fee.
 /// All other pairs pay the volatile pair fee.
-/// @dev The configuration is set at deployment and cannot change, so the ruleset has no owner.
+/// @dev The fees are set at deployment and cannot change. The owner can change the IDs.
 /// @custom:security-contact security@uniswap.org
-contract V4AggregatorHookRuleset is IV4AggregatorHookRuleset {
+contract V4AggregatorHookRuleset is IV4AggregatorHookRuleset, Owned {
   /// @inheritdoc IV4AggregatorHookRuleset
   uint24 public immutable VOLATILE_PAIR_FEE;
 
@@ -25,6 +26,7 @@ contract V4AggregatorHookRuleset is IV4AggregatorHookRuleset {
   /// @inheritdoc IV4AggregatorHookRuleset
   mapping(Currency currency => bytes32) public id;
 
+  /// @param owner The address that can change the IDs.
   /// @param volatilePairFee The target fee that the hook charges in each direction on a pair that
   /// is not a stable pair, in pips, after the multiplier has been applied. The hook can charge
   /// less, because the division by the multiplier rounds down and the result has a maximum.
@@ -33,7 +35,9 @@ contract V4AggregatorHookRuleset is IV4AggregatorHookRuleset {
   /// division by the multiplier rounds down and the result has a maximum.
   /// @param ids The currencies on this chain that have an ID, and their IDs. Currencies with the
   /// same ID are stable pairs. A currency can be the native currency.
-  constructor(uint24 volatilePairFee, uint24 stablePairFee, CurrencyId[] memory ids) {
+  constructor(address owner, uint24 volatilePairFee, uint24 stablePairFee, CurrencyId[] memory ids)
+    Owned(owner)
+  {
     VOLATILE_PAIR_FEE = volatilePairFee;
     STABLE_PAIR_FEE = stablePairFee;
 
@@ -42,7 +46,7 @@ contract V4AggregatorHookRuleset is IV4AggregatorHookRuleset {
       CurrencyId memory entry = ids[i];
       if (entry.id == bytes32(0)) revert ZeroId(entry.currency);
       if (id[entry.currency] != bytes32(0)) revert DuplicateCurrency(entry.currency);
-      id[entry.currency] = entry.id;
+      _setCurrencyId(entry.currency, entry.id);
     }
   }
 
@@ -70,5 +74,16 @@ contract V4AggregatorHookRuleset is IV4AggregatorHookRuleset {
       perDirection = ProtocolFeeLibrary.MAX_PROTOCOL_FEE;
     }
     return (perDirection << 12) | perDirection;
+  }
+
+  /// @inheritdoc IV4AggregatorHookRuleset
+  function setCurrencyId(Currency currency, bytes32 _id) external onlyOwner {
+    _setCurrencyId(currency, _id);
+  }
+
+  /// @dev Sets the ID of a currency.
+  function _setCurrencyId(Currency currency, bytes32 _id) internal {
+    emit CurrencyIdUpdated(currency, _id);
+    id[currency] = _id;
   }
 }

@@ -2,6 +2,7 @@
 pragma solidity ^0.8.26;
 
 import {Test} from "forge-std/Test.sol";
+import {Owned} from "solmate/src/auth/Owned.sol";
 import {PoolKey} from "v4-core/types/PoolKey.sol";
 import {Currency} from "v4-core/types/Currency.sol";
 import {IHooks} from "v4-core/interfaces/IHooks.sol";
@@ -16,11 +17,16 @@ import {
 import {MockAggregatorHook} from "./mocks/MockAggregatorHook.sol";
 
 /// @dev Each section starts with the branch tree of one function. The tests are in the same
-/// sequence as the tree. The configuration is set at deployment, thus each test deploys its own
-/// ruleset.
+/// sequence as the tree. The fees are set at deployment, thus each test deploys its own ruleset.
 contract V4AggregatorHookRulesetTest is Test {
   /// @dev The multiplier of most aggregator hooks on mainnet.
   uint24 internal constant AGGREGATOR_MULTIPLIER = 25;
+
+  address internal owner;
+
+  function setUp() public {
+    owner = makeAddr("owner");
+  }
 
   bytes32 internal constant USD = bytes32("USD");
   bytes32 internal constant EUR = bytes32("EUR");
@@ -94,14 +100,15 @@ contract V4AggregatorHookRulesetTest is Test {
   // ├── when the list is empty
   // │   └── it sets the fees and no ID
   // └── when the list is correct
-  //     └── it sets the fees and the IDs
+  //     ├── it sets the owner, the fees and the IDs
+  //     └── it emits CurrencyIdUpdated for each currency
 
   function testFuzz_constructor_RevertWhen_AnIdIsZero(address token) public {
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = _ids();
     ids[ids.length - 1] = _entry(Currency.wrap(token), bytes32(0));
 
     vm.expectRevert(abi.encodeWithSelector(IV4AggregatorHookRuleset.ZeroId.selector, token));
-    new V4AggregatorHookRuleset(1000, 300, ids);
+    new V4AggregatorHookRuleset(owner, 1000, 300, ids);
   }
 
   function test_constructor_RevertWhen_TheTwoEntriesHaveTheSameId() public {
@@ -111,7 +118,7 @@ contract V4AggregatorHookRulesetTest is Test {
     vm.expectRevert(
       abi.encodeWithSelector(IV4AggregatorHookRuleset.DuplicateCurrency.selector, USDC)
     );
-    new V4AggregatorHookRuleset(1000, 300, ids);
+    new V4AggregatorHookRuleset(owner, 1000, 300, ids);
   }
 
   function test_constructor_RevertWhen_TheTwoEntriesHaveDifferentIds() public {
@@ -121,12 +128,12 @@ contract V4AggregatorHookRulesetTest is Test {
     vm.expectRevert(
       abi.encodeWithSelector(IV4AggregatorHookRuleset.DuplicateCurrency.selector, USDC)
     );
-    new V4AggregatorHookRuleset(1000, 300, ids);
+    new V4AggregatorHookRuleset(owner, 1000, 300, ids);
   }
 
   function test_constructor_WhenTheListIsEmpty() public {
     V4AggregatorHookRuleset ruleset =
-      new V4AggregatorHookRuleset(1000, 300, new IV4AggregatorHookRuleset.CurrencyId[](0));
+      new V4AggregatorHookRuleset(owner, 1000, 300, new IV4AggregatorHookRuleset.CurrencyId[](0));
 
     // Then: the constructor sets the fees and no ID.
     assertEq(ruleset.VOLATILE_PAIR_FEE(), 1000);
@@ -136,14 +143,25 @@ contract V4AggregatorHookRulesetTest is Test {
     assertFalse(ruleset.isStablePair(USDC, USDT));
   }
 
-  function testFuzz_constructor_WhenTheListIsCorrect(uint24 volatilePairFee, uint24 stablePairFee)
-    public
-  {
+  function testFuzz_constructor_WhenTheListIsCorrect(
+    address initialOwner,
+    uint24 volatilePairFee,
+    uint24 stablePairFee
+  ) public {
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = _ids();
-    V4AggregatorHookRuleset ruleset =
-      new V4AggregatorHookRuleset(volatilePairFee, stablePairFee, ids);
 
-    // Then: the constructor sets the fees and the IDs.
+    // Then: the constructor emits CurrencyIdUpdated for each currency.
+    vm.expectEmit(true, true, false, false);
+    emit Owned.OwnershipTransferred(address(0), initialOwner);
+    for (uint256 i; i < ids.length; ++i) {
+      vm.expectEmit(true, true, false, false);
+      emit IV4AggregatorHookRuleset.CurrencyIdUpdated(ids[i].currency, ids[i].id);
+    }
+    V4AggregatorHookRuleset ruleset =
+      new V4AggregatorHookRuleset(initialOwner, volatilePairFee, stablePairFee, ids);
+
+    // Then: the constructor sets the owner, the fees and the IDs.
+    assertEq(ruleset.owner(), initialOwner);
     assertEq(ruleset.VOLATILE_PAIR_FEE(), volatilePairFee);
     assertEq(ruleset.STABLE_PAIR_FEE(), stablePairFee);
     for (uint256 i; i < ids.length; ++i) {
@@ -174,7 +192,7 @@ contract V4AggregatorHookRulesetTest is Test {
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = new IV4AggregatorHookRuleset.CurrencyId[](2);
     ids[0] = _entry(currencyA, id);
     ids[1] = _entry(currencyB, id);
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, ids);
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, ids);
 
     // Then: isStablePair returns true for the two orders of the currencies.
     assertTrue(ruleset.isStablePair(currencyA, currencyB));
@@ -195,7 +213,7 @@ contract V4AggregatorHookRulesetTest is Test {
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = new IV4AggregatorHookRuleset.CurrencyId[](2);
     ids[0] = _entry(currencyA, idA);
     ids[1] = _entry(currencyB, idB);
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, ids);
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, ids);
 
     // Then: isStablePair returns false.
     assertFalse(ruleset.isStablePair(currencyA, currencyB));
@@ -209,7 +227,7 @@ contract V4AggregatorHookRulesetTest is Test {
     uint8 idSide
   ) public {
     // Given: the default IDs, and two currencies without an ID.
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     Currency currencyA = Currency.wrap(tokenA);
     Currency currencyB = Currency.wrap(tokenB);
     vm.assume(ruleset.id(currencyA) == bytes32(0) && ruleset.id(currencyB) == bytes32(0));
@@ -247,7 +265,7 @@ contract V4AggregatorHookRulesetTest is Test {
   // The fee is the same in the two directions.
 
   function test_getProtocolFee_RevertWhen_TheMultiplierOfTheHookIsZero() public {
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook = address(new MockAggregatorHook(0));
 
     vm.expectRevert(abi.encodeWithSelector(IV4AggregatorHookRuleset.ZeroMultiplier.selector, hook));
@@ -264,7 +282,7 @@ contract V4AggregatorHookRulesetTest is Test {
     volatilePairFee = uint24(bound(volatilePairFee, 1, multiplier - 1));
     stablePairFee = uint24(bound(stablePairFee, 1, multiplier - 1));
     V4AggregatorHookRuleset ruleset =
-      new V4AggregatorHookRuleset(volatilePairFee, stablePairFee, _ids());
+      new V4AggregatorHookRuleset(owner, volatilePairFee, stablePairFee, _ids());
     address hook = address(new MockAggregatorHook(multiplier));
 
     // Then: getProtocolFee reverts with MultiplierAboveFee for a volatile pair.
@@ -287,7 +305,7 @@ contract V4AggregatorHookRulesetTest is Test {
   function testFuzz_getProtocolFee_WhenTheFeeIsZero(uint24 multiplier) public {
     // Given: a hook with any multiplier that is not zero, and fees of zero.
     multiplier = uint24(bound(multiplier, 1, type(uint24).max));
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(0, 0, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 0, 0, _ids());
     address hook = address(new MockAggregatorHook(multiplier));
 
     // Then: getProtocolFee returns zero.
@@ -309,7 +327,7 @@ contract V4AggregatorHookRulesetTest is Test {
       uint24(bound(stablePairFee, multiplier, ProtocolFeeLibrary.MAX_PROTOCOL_FEE * multiplier));
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = _ids();
     V4AggregatorHookRuleset ruleset =
-      new V4AggregatorHookRuleset(volatilePairFee, stablePairFee, ids);
+      new V4AggregatorHookRuleset(owner, volatilePairFee, stablePairFee, ids);
     address hook = address(new MockAggregatorHook(multiplier));
 
     // When: the two currencies are different and have the same ID.
@@ -338,7 +356,7 @@ contract V4AggregatorHookRulesetTest is Test {
       uint24(bound(volatilePairFee, multiplier, ProtocolFeeLibrary.MAX_PROTOCOL_FEE * multiplier));
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = _ids();
     V4AggregatorHookRuleset ruleset =
-      new V4AggregatorHookRuleset(volatilePairFee, stablePairFee, ids);
+      new V4AggregatorHookRuleset(owner, volatilePairFee, stablePairFee, ids);
     address hook = address(new MockAggregatorHook(multiplier));
 
     // When: each currency has an ID, but the two IDs are different.
@@ -369,7 +387,7 @@ contract V4AggregatorHookRulesetTest is Test {
       uint24(bound(volatilePairFee, multiplier, ProtocolFeeLibrary.MAX_PROTOCOL_FEE * multiplier));
     IV4AggregatorHookRuleset.CurrencyId[] memory ids = _ids();
     V4AggregatorHookRuleset ruleset =
-      new V4AggregatorHookRuleset(volatilePairFee, stablePairFee, ids);
+      new V4AggregatorHookRuleset(owner, volatilePairFee, stablePairFee, ids);
     address hook = address(new MockAggregatorHook(multiplier));
 
     // When: the currencies have no ID, except for at most one of them.
@@ -398,7 +416,7 @@ contract V4AggregatorHookRulesetTest is Test {
         volatilePairFee, (ProtocolFeeLibrary.MAX_PROTOCOL_FEE + 1) * multiplier, type(uint24).max
       )
     );
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(volatilePairFee, 0, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, volatilePairFee, 0, _ids());
     address hook = address(new MockAggregatorHook(multiplier));
 
     // Then: getProtocolFee returns MAX_PROTOCOL_FEE.
@@ -407,13 +425,87 @@ contract V4AggregatorHookRulesetTest is Test {
     );
   }
 
+  // ============ setCurrencyId ============
+  //
+  // setCurrencyId
+  // ├── when the caller is not the owner
+  // │   └── it reverts with UNAUTHORIZED
+  // └── when the caller is the owner
+  //     ├── it sets the ID of the currency
+  //     ├── it emits CurrencyIdUpdated
+  //     ├── when the ID matches the ID of another currency
+  //     │   └── it makes the pair of the two currencies pay the stable pair fee
+  //     └── when the ID is zero
+  //         └── it makes the pairs of the currency pay the volatile pair fee
+
+  function testFuzz_setCurrencyId_RevertWhen_TheCallerIsNotTheOwner(
+    address caller,
+    address token,
+    bytes32 _id
+  ) public {
+    vm.assume(caller != owner);
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
+
+    vm.expectRevert("UNAUTHORIZED");
+    vm.prank(caller);
+    ruleset.setCurrencyId(Currency.wrap(token), _id);
+  }
+
+  function testFuzz_setCurrencyId_WhenTheCallerIsTheOwner(
+    address token,
+    bytes32 before,
+    bytes32 _id
+  ) public {
+    // Given: a currency with any ID, including the native currency and zero.
+    Currency currency = Currency.wrap(token);
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
+    vm.prank(owner);
+    ruleset.setCurrencyId(currency, before);
+
+    // Then: setCurrencyId emits CurrencyIdUpdated.
+    vm.expectEmit(true, true, false, false, address(ruleset));
+    emit IV4AggregatorHookRuleset.CurrencyIdUpdated(currency, _id);
+    vm.prank(owner);
+    ruleset.setCurrencyId(currency, _id);
+
+    // Then: setCurrencyId sets the ID of the currency.
+    assertEq(ruleset.id(currency), _id);
+  }
+
+  function test_setCurrencyId_WhenTheIdMatchesTheIdOfAnotherCurrency() public {
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
+    address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
+    Currency pyusd = Currency.wrap(address(0x1004));
+    assertEq(ruleset.getProtocolFee(_key(hook, USDC, pyusd)), _packed(40));
+
+    vm.prank(owner);
+    ruleset.setCurrencyId(pyusd, USD);
+
+    // Then: the pair of the two currencies pays the stable pair fee.
+    assertEq(ruleset.getProtocolFee(_key(hook, USDC, pyusd)), _packed(12));
+    assertEq(ruleset.getProtocolFee(_key(hook, pyusd, WETH)), _packed(40));
+  }
+
+  function test_setCurrencyId_WhenTheIdIsZero() public {
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
+    address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
+    assertEq(ruleset.getProtocolFee(_key(hook, USDC, USDT)), _packed(12));
+
+    vm.prank(owner);
+    ruleset.setCurrencyId(USDT, bytes32(0));
+
+    // Then: the pairs of the currency pay the volatile pair fee.
+    assertEq(ruleset.getProtocolFee(_key(hook, USDC, USDT)), _packed(40));
+    assertEq(ruleset.getProtocolFee(_key(hook, USDC, DAI)), _packed(12));
+  }
+
   // ============ Like-for-like pairs ============
   //
   // A pair is stable only when its two currencies have the same ID. A currency with an ID
   // does not make its other pairs stable.
 
   function test_getProtocolFee_twoCurrenciesWithDifferentIdsPayTheVolatileFee() public {
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
 
     // USD/USD and EUR/EUR pairs are stable, but a USD/EUR pair is not.
@@ -423,7 +515,7 @@ contract V4AggregatorHookRulesetTest is Test {
   }
 
   function test_getProtocolFee_twoTokensOfTheSameAssetPayTheStableFee() public {
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
 
     // Two tokens of the same asset are a stable pair, but their pairs with USDC are not.
@@ -442,7 +534,7 @@ contract V4AggregatorHookRulesetTest is Test {
   // fee that makes it charge the same fee.
 
   function test_getProtocolFee_hooksWithDifferentMultipliersChargeTheSameFee() public {
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook25 = address(new MockAggregatorHook(25));
     address hook10 = address(new MockAggregatorHook(10));
 
@@ -459,7 +551,7 @@ contract V4AggregatorHookRulesetTest is Test {
   // as 0x028028 and the stable fee as 0x00c00c, for hooks with a multiplier of 25.
 
   function test_mainnetConfiguration_returnsTheLiveFees() public {
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
 
     assertEq(ruleset.getProtocolFee(_key(hook, USDC, WETH)), 0x028028);
@@ -467,7 +559,7 @@ contract V4AggregatorHookRulesetTest is Test {
   }
 
   function test_baseConfiguration_returnsTheProposalFees() public {
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(300, 100, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 300, 100, _ids());
     address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
 
     assertEq(ruleset.getProtocolFee(_key(hook, USDC, WETH)), _packed(12));
@@ -479,7 +571,7 @@ contract V4AggregatorHookRulesetTest is Test {
   function test_policy_returnsTheRulesetFeeForAnAssignedAggregatorHook() public {
     // Given: a ruleset assigned to an aggregator hook.
     V4FeePolicy policy = new V4FeePolicy(address(this), address(this));
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
     policy.setProtocolFeeRuleset(hook, ruleset);
 
@@ -491,7 +583,7 @@ contract V4AggregatorHookRulesetTest is Test {
   function test_policy_revertsWhenTheMultiplierOfAnAssignedHookIsMoreThanTheFee() public {
     // Given: a ruleset assigned to an aggregator hook with a multiplier above the stable pair fee.
     V4FeePolicy policy = new V4FeePolicy(address(this), address(this));
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     address hook = address(new MockAggregatorHook(500));
     policy.setProtocolFeeRuleset(hook, ruleset);
 
@@ -510,9 +602,26 @@ contract V4AggregatorHookRulesetTest is Test {
     assertEq(AGGREGATOR_HOOK_RULESET_KEY, address(uint160(uint256(keccak256("AGGREGATOR")))));
 
     V4FeePolicy policy = new V4FeePolicy(address(this), address(this));
-    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(1000, 300, _ids());
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
     policy.setProtocolFeeRuleset(AGGREGATOR_HOOK_RULESET_KEY, ruleset);
 
     assertEq(address(policy.rulesets(AGGREGATOR_HOOK_RULESET_KEY)), address(ruleset));
+  }
+
+  function test_policy_appliesAnIdSetLaterWithoutReassigningTheHook() public {
+    // Given: a ruleset assigned to an aggregator hook.
+    V4FeePolicy policy = new V4FeePolicy(address(this), address(this));
+    V4AggregatorHookRuleset ruleset = new V4AggregatorHookRuleset(owner, 1000, 300, _ids());
+    address hook = address(new MockAggregatorHook(AGGREGATOR_MULTIPLIER));
+    policy.setProtocolFeeRuleset(hook, ruleset);
+    Currency pyusd = Currency.wrap(address(0x1004));
+    assertEq(policy.computeFee(_key(hook, USDC, pyusd)), 0x028028);
+
+    // When: the owner gives a currency the ID of USDC.
+    vm.prank(owner);
+    ruleset.setCurrencyId(pyusd, USD);
+
+    // Then: the policy returns the stable pair fee for the pair.
+    assertEq(policy.computeFee(_key(hook, USDC, pyusd)), 0x00c00c);
   }
 }
