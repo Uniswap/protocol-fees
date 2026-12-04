@@ -51,9 +51,11 @@ import {
   xLayerExitRootManager
 } from "../../../utils/XLayerBridging.sol";
 
-/// @dev X Layer block the fork is pinned to. Chosen while the TokenJar still had the old releaser,
-/// which `preflightXLayer` requires; the tests stay green at this block after the message relays.
-uint256 constant XLAYER_BLOCK = 72_186_640;
+/// @dev X Layer block the fork is pinned to. Chosen after the prerequisite deployment in
+/// `.records/XLayer.json`, whose last transaction is in block 77_640_713, and while the TokenJar
+/// still had the old releaser, which `preflightXLayer` requires; the tests stay green at this block
+/// after the message relays.
+uint256 constant XLAYER_BLOCK = 77_640_750;
 
 /// @dev Mainnet block the proposal executes at. Any block where X Layer's L1CrossDomainMessenger
 /// is live and unpaused works.
