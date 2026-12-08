@@ -1,0 +1,33 @@
+name: Sync main into dev
+
+on:
+  push:
+    branches: [main]
+
+# Never cancel a run that is merging. GitHub keeps at most one pending run per group and replaces
+# it with a newer one. The pending run merges the tip of main, so dev contains main afterwards.
+concurrency:
+  group: sync-main-into-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # Merge main into dev on the server with a merge commit. The API answers 204 if dev already
+      # contains main. It answers 409 if the merge conflicts, or if a ruleset on dev rejects the
+      # push, such as a rule requiring pull requests. Either way this job fails and notifies the
+      # author of the push. Read the error message in the log: for a conflict, merge main into dev
+      # by hand; for a ruleset, allow the GitHub Actions app to bypass it.
+      - name: Merge main into dev
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api --method POST "repos/$REPO/merges" \
+            -f base=dev \
+            -f head=main \
+            -f commit_message="chore: merge main into dev"
